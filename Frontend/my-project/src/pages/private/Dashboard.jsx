@@ -2,7 +2,10 @@ import React from "react";
 import logo from "../../assets/images/navlogo.png";
 import { Outlet } from "react-router-dom";
 import Avatar from "react-avatar";
+import { useLocation } from "react-router-dom";
 const Dashboard = () => {
+const pathname = useLocation();
+
   return (
     <div className="flex">
       <div className="p-[20px] bg-[#1C1C1C] flex lg:hidden justify-between absolute top-0 right-0 left-0">
@@ -35,7 +38,7 @@ const Dashboard = () => {
             <li className="text-[12px] leading-[100%] tracking-[0%] uppercase text-[#9B9B9B]">
               Main
             </li>
-            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center bg-[red] rounded-[4px]">
+            <li className={` ${pathname === "/" ? "bg-[#F38030]" : null} flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center hover:bg-[#F38030] rounded-[4px] cursor-pointer`}>
               <svg
                 width="16"
                 height="16"
@@ -53,7 +56,7 @@ const Dashboard = () => {
               </svg>
               Dashboard
             </li>
-            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center ">
+            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center hover:bg-[#F38030] rounded-[4px] cursor-pointer">
               <svg
                 width="16"
                 height="16"
@@ -68,7 +71,7 @@ const Dashboard = () => {
               </svg>
               Reservations
             </li>
-            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center ">
+            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center hover:bg-[#F38030] rounded-[4px] cursor-pointer">
               <svg
                 width="16"
                 height="16"
@@ -88,7 +91,7 @@ const Dashboard = () => {
             <li className="text-[12px] leading-[100%] tracking-[0%] uppercase text-[#9B9B9B]">
               Pricing
             </li>
-            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center bg-[red] rounded-[4px]">
+            <li className="flex hover:bg-[#F38030] gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center rounded-[4px] curs">
               <svg
                 width="16"
                 height="16"
@@ -103,7 +106,7 @@ const Dashboard = () => {
               </svg>
               Pricing
             </li>
-            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center ">
+            <li className="flex hover:bg-[#F38030] rounded-[4px] gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center  curs">
               <svg
                 width="16"
                 height="16"
@@ -120,7 +123,7 @@ const Dashboard = () => {
               </svg>
               Calender
             </li>
-            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center ">
+            <li className="flex hover:bg-[#F38030] rounded-[4px] gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center  curs">
               <svg
                 width="16"
                 height="16"
@@ -137,7 +140,7 @@ const Dashboard = () => {
               </svg>
               Taxes + Fees
             </li>
-            <li className="flex gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center ">
+            <li className="flex hover:bg-[#F38030] rounded-[4px] gap-[8px] text-[#BCBCBC] text-[16px] leading-[100%] tracking-[0%] px-[14px] py-[12px] items-center  curs">
               <svg
                 width="16"
                 height="16"

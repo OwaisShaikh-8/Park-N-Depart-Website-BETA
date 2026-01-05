@@ -11,23 +11,47 @@ import Blogs from "./pages/public/Blogs";
 import ContactUs from "./pages/public/ContactUs";
 import Dashboard from "./pages/private/Dashboard";
 import DashMain from "./pages/private/DashMain";
+import Reservations from "./pages/private/Reservations";
+import Packages from "./pages/private/Packages";
+import Reports from "./pages/private/Reports";
+import TaxesAndFees from "./pages/private/TaxesAndFees";
 
 function App() {
 
   const router = createBrowserRouter([
 
    {
-        path: "/",
+        path: "/dashboard",
         element:<Dashboard/>,
         children:[
           { index: true, element: <DashMain /> },
-        //   { path: "profile", element:<CProfile/>},
-        //   { path: "mybookings", element:<MyBookings/>},
-        //   { path: "settings", element:<CSettings/>}
+          { path: "reservations", element:<Reservations/>},
+          { path: "reports", element:<Reports/>},
+          { path: "settings", element:<TaxesAndFees/>}
+
         ]
+
       },
 
+      {path:"/", element:<Home/>},
+      {path:"/payment", element:<Payment/>},
+      {path:"/", element:<Blogs/>},
+      {path:"/book", element:<Book/>},
+      {path:"/", element:<ContactUs/>},
+      {path:"/", element:<Faq/>},
+      {path:"/", element:<Reservations/>}
+      // {path:"/", element:<Home/>}
+
+
   ])
+
+
+
+
+
+
+
+
   return (
 
     // <BrowserRouter>

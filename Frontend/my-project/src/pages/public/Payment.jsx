@@ -6,33 +6,53 @@ import paypalIcon from "../../assets/icons/paypal-icon.png";
 import UserInfoModal from "../../components/UserInfoModal";
 import { useState, useEffect } from "react";
 import dayjs from "dayjs";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { useAddBookingMutation } from "../../services/booking-api";
+import { resetBooking } from "../../redux/slice/bookingSlice";
 const Payment = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [addBooking, { isLoading, isSuccess, error }] = useAddBookingMutation();
+  const { booking } = useSelector((state) => state);
+  const { checkInTime, checkOutTime, parkingOptions, customerInfo } = booking;
 
-  // Open modal immediately when page loads
+const dispatch = useDispatch();
 
   useEffect(() => {
     setIsModalOpen(true);
-  }, [])
+  }, []);
 
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    addBooking(booking) // call the mutation
+      .unwrap() // unwrap to get real response or throw error
+      .then((response) => {
+        console.log("Booking added:", response);
+        dispatch(resetBooking()); // reset your form/state here
+      })
+      .catch((error) => {
+        console.error("Failed to add booking:", error);
+      });
+  };
 
+  const { outdoorvalet } = parkingOptions;
+  const { name } = customerInfo;
 
-  const { checkInTime, checkOutTime,parkingOptions,customerInfo } = useSelector(
-    (state) => state.booking
-  );
-
-  const {outdoorvalet} = parkingOptions;
-  const {name} = customerInfo;
-
-   const formattedCheckIn = checkInTime ? dayjs(checkInTime).format("MMM DD, YYYY - hh:mm A") : "-";
-    const formattedCheckOut = checkOutTime ? dayjs(checkOutTime).format("MMM DD, YYYY - hh:mm A") : "-";
+  const formattedCheckIn = checkInTime
+    ? dayjs(checkInTime).format("MMM DD, YYYY - hh:mm A")
+    : "-";
+  const formattedCheckOut = checkOutTime
+    ? dayjs(checkOutTime).format("MMM DD, YYYY - hh:mm A")
+    : "-";
 
   return (
     <div className="pt-[115px] bg-[#FAFAFA] pb-[263px]">
       <div className="w-full bg-[#EEEEEE] py-[29px] mb-[70px]">
         <ul className="container mx-auto justify-center w-fit font-bold text-[16px] leading-[100%] tracking-[0%] text-center text-[#707070] flex gap-[20px] items-center ">
-          <li className={`flex gap-[12px] items-center ${formattedCheckIn ? "text-[blue]" : "text-[#707070]"}`}>
+          <li
+            className={`flex gap-[12px] items-center ${
+              formattedCheckIn ? "text-[blue]" : "text-[#707070]"
+            }`}
+          >
             Select Parking
             <svg
               width="16"
@@ -53,7 +73,11 @@ const Payment = () => {
           <li>
             <div className="border-b border-gray-500"></div>
           </li>
-          <li className={`flex gap-[12px] items-center ${name ? "text-[blue]" : "text-[#707070]"}`}>
+          <li
+            className={`flex gap-[12px] items-center ${
+              name ? "text-[blue]" : "text-[#707070]"
+            }`}
+          >
             Enter Information
             <svg
               width="16"
@@ -175,7 +199,10 @@ const Payment = () => {
               placeholder="CVC"
               className="border p-[17px] placeholder-[#9F9F9F] rounded-[10px] "
             />
-            <button className="p-[17px] placeholder-[white] col-span-2 bg-[#F38030] rounded-[10px] text-white">
+            <button
+              onClick={handleSubmit}
+              className="p-[17px] placeholder-[white] col-span-2 bg-[#F38030] rounded-[10px] text-white"
+            >
               Pay Now
             </button>
           </form>
@@ -218,7 +245,10 @@ const Payment = () => {
             </span>
             <hr className="my-[14px]" />
             <span className=" flex justify-between text-[#3C3A3F] mb-[10px] ">
-              Selected Quote:<span className="font-bold">{outdoorvalet ? "Outdoor valet" : "Outdoor Selfpark"}</span>
+              Selected Quote:
+              <span className="font-bold">
+                {outdoorvalet ? "Outdoor valet" : "Outdoor Selfpark"}
+              </span>
             </span>
             <span className=" flex justify-between text-[#3C3A3F] ">
               Add-on service:<span className="font-bold">--</span>
@@ -226,7 +256,9 @@ const Payment = () => {
           </div>
           <span className="flex justify-between text-[#3C3A3F] text-[16px]">
             <span>Subtotal:</span>
-            <span className="font-bold">{outdoorvalet ? "$12.95" : "$24.95"}</span>
+            <span className="font-bold">
+              {outdoorvalet ? "$12.95" : "$24.95"}
+            </span>
           </span>
           <span className="flex justify-between text-[#3C3A3F] text-[16px] my-[15px]">
             <span>Lot Taxes & Fees:</span>
@@ -238,7 +270,9 @@ const Payment = () => {
           </span>
           <span className="flex justify-between text-[#3C3A3F] text-[16px]">
             <span>Total:</span>
-            <span className="font-bold">{outdoorvalet ? "$12.95" : "$24.95"}</span>
+            <span className="font-bold">
+              {outdoorvalet ? "$12.95" : "$24.95"}
+            </span>
           </span>
 
           <hr className="my-[15px]" />

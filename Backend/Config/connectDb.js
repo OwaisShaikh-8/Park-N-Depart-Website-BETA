@@ -1,4 +1,4 @@
-import { MongoClient, ServerApiVersion } from 'mongodb'
+import mongoose from 'mongoose'
 import dotenv from 'dotenv'
 
 dotenv.config()
@@ -9,23 +9,17 @@ if (!uri) {
   throw new Error('❌ MONGODB_URI is not defined in .env')
 }
 
-const client = new MongoClient(uri, {
-  serverApi: {
-    version: ServerApiVersion.v1,
-    strict: true,
-    deprecationErrors: true,
-  },
-})
-
 const connectDB = async () => {
   try {
-    await client.connect()
-    console.log('✅ MongoDB connected successfully')
-    return client
-  } catch (error) {
-    console.error('❌ MongoDB connection failed:', error)
-    process.exit(1)
+    await mongoose.connect(uri, {
+      // useNewUrlParser: true,
+      // useUnifiedTopology: true,
+    });
+    console.log("✅ MongoDB Connected Successfully");
+  } catch (err) {
+    console.error("❌ MongoDB Connection Error:", err.message);
+    process.exit(1); // stop server if DB fails
   }
-}
+};
 
 export default connectDB
